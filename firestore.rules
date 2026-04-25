@@ -1,0 +1,120 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper functions ──────────────────────────────────────────────────────
+    function isAuth() { return request.auth != null; }
+    function isOwner(uid) { return request.auth.uid == uid; }
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+    function isOrganizer() { return isAuth() && getUserRole() == 'organizer'; }
+    function isVolunteer() { return isAuth() && getUserRole() == 'volunteer'; }
+    function isSuperAdmin() { return isAuth() && getUserRole() == 'superadmin'; }
+    function isCoordinator() { return isAuth() && getUserRole() in ['coordinator', 'organizer', 'superadmin']; }
+
+    // ── Users ─────────────────────────────────────────────────────────────────
+    match /users/{userId} {
+      allow read: if isAuth() && (isOwner(userId) || isSuperAdmin());
+      allow create: if isAuth() && isOwner(userId);
+      allow update: if isAuth() && (isOwner(userId) || isSuperAdmin());
+      allow delete: if isSuperAdmin();
+    }
+
+    // ── Volunteers ────────────────────────────────────────────────────────────
+    match /volunteers/{userId} {
+      allow read: if isAuth();  // Organizers can read all to enable matching
+      allow create, update: if isAuth() && isOwner(userId);
+      allow delete: if isAuth() && (isOwner(userId) || isSuperAdmin());
+    }
+
+    // ── Organizers ────────────────────────────────────────────────────────────
+    match /organizers/{userId} {
+      allow read: if isAuth();
+      allow create, update: if isAuth() && isOwner(userId);
+      allow delete: if isSuperAdmin();
+    }
+
+    // ── Events ────────────────────────────────────────────────────────────────
+    match /events/{eventId} {
+      allow read: if isAuth();
+      allow create: if isOrganizer() || isSuperAdmin();
+      allow update: if isAuth() && (
+        resource.data.organizerId == request.auth.uid ||
+        isSuperAdmin()
+      );
+      allow delete: if isAuth() && (
+        resource.data.organizerId == request.auth.uid ||
+        isSuperAdmin()
+      );
+
+      // Tasks subcollection
+      match /tasks/{taskId} {
+        allow read: if isAuth();
+        allow create, update, delete: if isAuth() && (
+          get(/databases/$(database)/documents/events/$(eventId)).data.organizerId == request.auth.uid ||
+          isSuperAdmin()
+        );
+      }
+    }
+
+    // ── Assignments ───────────────────────────────────────────────────────────
+    match /assignments/{assignmentId} {
+      allow read: if isAuth() && (
+        resource.data.volunteerId == request.auth.uid ||
+        resource.data.organizerId == request.auth.uid ||
+        isCoordinator() ||
+        isSuperAdmin()
+      );
+      allow create: if isOrganizer() || isSuperAdmin();
+      allow update: if isAuth() && (
+        // Volunteer can accept/reject own assignment
+        (resource.data.volunteerId == request.auth.uid &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'confirmedAt', 'updatedAt'])) ||
+        // Organizer can update their event assignments
+        resource.data.organizerId == request.auth.uid ||
+        // Coordinator can mark attendance
+        isCoordinator() ||
+        isSuperAdmin()
+      );
+      allow delete: if isOrganizer() || isSuperAdmin();
+    }
+
+    // ── Attendance ────────────────────────────────────────────────────────────
+    match /attendance/{attendanceId} {
+      allow read: if isAuth() && (
+        resource.data.volunteerId == request.auth.uid ||
+        isCoordinator() ||
+        isSuperAdmin()
+      );
+      allow create: if isCoordinator();
+      allow update: if isCoordinator() || isSuperAdmin();
+      allow delete: if isSuperAdmin();
+    }
+
+    // ── Notifications ─────────────────────────────────────────────────────────
+    match /notifications/{notifId} {
+      allow read: if isAuth() && resource.data.recipientId == request.auth.uid;
+      allow create: if isAuth();  // Any auth user (functions also create these)
+      allow update: if isAuth() && resource.data.recipientId == request.auth.uid;
+      allow delete: if isAuth() && resource.data.recipientId == request.auth.uid;
+    }
+
+    // ── AI Match Logs ─────────────────────────────────────────────────────────
+    match /ai_match_logs/{logId} {
+      allow read: if isOrganizer() || isSuperAdmin();
+      allow create: if isAuth();  // Functions create these
+      allow update, delete: if isSuperAdmin();
+    }
+
+    // ── Reports ───────────────────────────────────────────────────────────────
+    match /reports/{reportId} {
+      allow read: if isAuth() && (
+        resource.data.generatedBy == request.auth.uid ||
+        isSuperAdmin()
+      );
+      allow create: if isOrganizer() || isSuperAdmin();
+      allow update, delete: if isSuperAdmin();
+    }
+  }
+}

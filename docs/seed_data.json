@@ -1,0 +1,123 @@
+{
+  "volunteers": [
+    {
+      "uid": "vol_001",
+      "displayName": "Priya Krishnamurthy",
+      "email": "priya@example.com",
+      "city": "Coimbatore",
+      "skills": ["🩺 First Aid", "💻 Data Entry", "🗣️ Public Speaking", "🏥 Nursing"],
+      "languages": ["Tamil", "English"],
+      "reliabilityScore": 94,
+      "totalHours": 34,
+      "completedEvents": 8,
+      "noShowCount": 0,
+      "availability": {"Mon_9am": true, "Sat_9am": true, "Sat_12pm": true, "Sun_9am": true}
+    },
+    {
+      "uid": "vol_002",
+      "displayName": "Arun Kumar",
+      "email": "arun@example.com",
+      "city": "Coimbatore",
+      "skills": ["💻 Data Entry", "🗣️ Public Speaking"],
+      "languages": ["Tamil", "English"],
+      "reliabilityScore": 88,
+      "totalHours": 22,
+      "completedEvents": 6,
+      "noShowCount": 0
+    },
+    {
+      "uid": "vol_003",
+      "displayName": "Siva Murugan",
+      "email": "siva@example.com",
+      "city": "Coimbatore",
+      "skills": ["🤝 Counselling", "🗣️ Public Speaking"],
+      "languages": ["Tamil"],
+      "reliabilityScore": 67,
+      "totalHours": 15,
+      "completedEvents": 4,
+      "noShowCount": 1
+    },
+    {
+      "uid": "vol_004",
+      "displayName": "Meena Rajan",
+      "email": "meena@example.com",
+      "city": "Coimbatore",
+      "skills": ["💻 Data Entry", "📊 Data Analysis"],
+      "languages": ["Tamil", "English"],
+      "reliabilityScore": 96,
+      "totalHours": 41,
+      "completedEvents": 11,
+      "noShowCount": 0
+    }
+  ],
+  "events": [
+    {
+      "id": "evt_001",
+      "title": "Blood Donation Camp",
+      "description": "Annual blood donation drive organized by Coimbatore Blood Welfare Trust.",
+      "date": "2025-07-15",
+      "startTime": "09:00",
+      "endTime": "17:00",
+      "location": "PSG Arts College, Coimbatore",
+      "organizerId": "org_001",
+      "status": "recruiting",
+      "capacity": 30,
+      "filledCount": 24,
+      "requiredSkills": ["First Aid", "Tamil", "Nursing"]
+    }
+  ],
+  "tasks": [
+    {
+      "eventId": "evt_001",
+      "title": "First Aid Station",
+      "requiredSkills": ["First Aid", "Nursing"],
+      "requiredLanguage": "Tamil",
+      "startTime": "09:00",
+      "endTime": "17:00",
+      "minVolunteers": 2,
+      "maxVolunteers": 4,
+      "currentAssigned": 2,
+      "status": "open"
+    },
+    {
+      "eventId": "evt_001",
+      "title": "Registration Desk",
+      "requiredSkills": ["Data Entry"],
+      "requiredLanguage": "any",
+      "startTime": "09:00",
+      "endTime": "13:00",
+      "minVolunteers": 2,
+      "maxVolunteers": 3,
+      "currentAssigned": 3,
+      "status": "filled"
+    }
+  ],
+  "sample_assignment": {
+    "eventId": "evt_001",
+    "taskId": "task_001",
+    "volunteerId": "vol_001",
+    "organizerId": "org_001",
+    "status": "confirmed",
+    "matchScore": 94,
+    "matchExplanation": "Priya has First Aid + Nursing qualifications matching all requirements. Tamil speaker. 1.8km from venue. 94% reliability score. Recommended rank: #1",
+    "noShowRisk": "low",
+    "assignedAt": "2025-07-10T14:23:00Z",
+    "confirmedAt": "2025-07-10T15:01:00Z"
+  },
+  "sample_attendance": {
+    "volunteerId": "vol_001",
+    "eventId": "evt_001",
+    "taskId": "task_001",
+    "checkInTime": "2025-07-15T09:07:00Z",
+    "checkOutTime": "2025-07-15T16:55:00Z",
+    "hoursLogged": 7.8,
+    "method": "qr"
+  },
+  "sample_ai_match_result": {
+    "volunteerId": "vol_001",
+    "matchScore": 94,
+    "explanation": "Priya has First Aid + Nursing qualifications. Tamil speaker as required. Available 9AM-5PM Saturday. 1.8km from venue. 0 prior no-shows.",
+    "noShowRisk": "low",
+    "recommendedRank": 1
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "assignments": "My Assignments",
+    "events": "Browse Events",
+    "impact": "My Impact",
+    "notifications": "Notifications",
+    "profile": "Profile",
+    "settings": "Settings",
+    "matching": "Matching Center",
+    "attendance": "Attendance",
+    "analytics": "Analytics",
+    "fairness": "Fairness Report"
+  },
+  "landing": {
+    "hero_title": "Coordinate Volunteers with AI Precision",
+    "hero_sub": "The intelligent platform that matches the right volunteer to the right task — instantly, fairly, and in Tamil or English.",
+    "cta_volunteer": "Start as Volunteer",
+    "cta_organizer": "I'm an Organizer",
+    "feature_matching": "Explainable AI Matching",
+    "feature_multilingual": "Multilingual Support",
+    "feature_noshow": "No-Show Prediction",
+    "feature_crisis": "Crisis Mode",
+    "feature_fairness": "Fairness Monitoring",
+    "feature_analytics": "Smart Analytics"
+  },
+  "volunteer": {
+    "welcome": "Good morning",
+    "upcoming_events": "Upcoming Events",
+    "total_hours": "Total Hours",
+    "events_completed": "Events Completed",
+    "reliability_score": "Reliability Score",
+    "accept": "Accept Assignment",
+    "decline": "Decline",
+    "my_skills": "My Skills",
+    "ai_explanation": "Gemini Explanation",
+    "match_score": "Match Score"
+  },
+  "organizer": {
+    "active_events": "Active Events",
+    "confirmed_volunteers": "Confirmed Volunteers",
+    "pending_matches": "Pending Matches",
+    "noshow_flags": "No-Show Risk Flags",
+    "run_matching": "Run AI Matching",
+    "new_event": "New Event",
+    "crisis_mode": "Crisis Mode",
+    "approve": "Approve",
+    "reject": "Reject"
+  },
+  "chat": {
+    "placeholder": "Type in English or Tamil...",
+    "send": "Send",
+    "title": "VolunteerSync AI",
+    "subtitle": "Tamil & English supported",
+    "greeting": "Hello! I'm your VolunteerSync AI assistant. Ask me anything about your assignments, events, or volunteer status!"
+  },
+  "common": {
+    "loading": "Loading...",
+    "save": "Save Changes",
+    "cancel": "Cancel",
+    "back": "Back",
+    "next": "Continue",
+    "submit": "Submit",
+    "search": "Search...",
+    "filter": "Filter",
+    "export": "Export",
+    "view_all": "View All",
+    "no_data": "No data available"
+  }
+}

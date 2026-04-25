@@ -1,0 +1,12 @@
+Analyze these volunteer assignment records for fairness issues. Return ONLY valid JSON.
+
+Assignment Data:
+{{ASSIGNMENT_HISTORY_JSON}}
+
+Return:
+{
+  "fairnessScore": number (0-100),
+  "flaggedPatterns": ["specific pattern description"],
+  "recommendations": ["actionable recommendation 1", "actionable recommendation 2"]
+}
+ONLY return JSON.

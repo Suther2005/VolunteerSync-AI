@@ -1,0 +1,13 @@
+Analyze this volunteer's history and predict no-show risk. Return ONLY valid JSON.
+
+Volunteer History:
+{{HISTORY_JSON}}
+
+Return:
+{
+  "reliabilityScore": number (0-100),
+  "riskLevel": "low|medium|high",
+  "reasoning": "brief explanation under 2 sentences",
+  "recommendation": "brief recommendation for organizer"
+}
+ONLY return JSON, no extra text.

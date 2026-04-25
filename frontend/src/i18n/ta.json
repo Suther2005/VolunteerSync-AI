@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "dashboard": "டாஷ்போர்டு",
+    "assignments": "என் பணிகள்",
+    "events": "நிகழ்வுகள்",
+    "impact": "என் பங்களிப்பு",
+    "notifications": "அறிவிப்புகள்",
+    "profile": "சுயவிவரம்",
+    "settings": "அமைப்புகள்",
+    "matching": "பொருத்தும் மையம்",
+    "attendance": "வருகை",
+    "analytics": "பகுப்பாய்வு",
+    "fairness": "நேர்மை அறிக்கை"
+  },
+  "landing": {
+    "hero_title": "AI துல்லியத்துடன் தன்னார்வலர்களை ஒருங்கிணைக்கவும்",
+    "hero_sub": "சரியான தன்னார்வலரை சரியான பணியில் — உடனடியாக, நியாயமாக, தமிழிலும் ஆங்கிலத்திலும்.",
+    "cta_volunteer": "தன்னார்வலராக தொடங்கு",
+    "cta_organizer": "நான் ஒரு ஏற்பாட்டாளர்",
+    "feature_matching": "AI பொருத்தம்",
+    "feature_multilingual": "பல மொழி ஆதரவு",
+    "feature_noshow": "வராமல் இருக்கும் ஆபத்து கணிப்பு",
+    "feature_crisis": "நெருக்கடி முறை",
+    "feature_fairness": "நியாயக் கண்காணிப்பு",
+    "feature_analytics": "புத்திசாலி பகுப்பாய்வு"
+  },
+  "volunteer": {
+    "welcome": "காலை வணக்கம்",
+    "upcoming_events": "வரவிருக்கும் நிகழ்வுகள்",
+    "total_hours": "மொத்த மணிநேரம்",
+    "events_completed": "நிகழ்வுகள் முடிந்தன",
+    "reliability_score": "நம்பகத்தன்மை மதிப்பெண்",
+    "accept": "ஒப்புக்கொள்",
+    "decline": "மறுக்க",
+    "my_skills": "என் திறன்கள்",
+    "ai_explanation": "AI விளக்கம்",
+    "match_score": "பொருத்த மதிப்பெண்"
+  },
+  "organizer": {
+    "active_events": "செயல் நிகழ்வுகள்",
+    "confirmed_volunteers": "உறுதிப்படுத்தப்பட்ட தன்னார்வலர்கள்",
+    "pending_matches": "நிலுவையில் உள்ள பொருத்தங்கள்",
+    "noshow_flags": "வராமல் இருக்கும் ஆபத்து",
+    "run_matching": "AI பொருத்தம் இயக்கு",
+    "new_event": "புதிய நிகழ்வு",
+    "crisis_mode": "நெருக்கடி முறை",
+    "approve": "அனுமதி",
+    "reject": "நிராகரி"
+  },
+  "chat": {
+    "placeholder": "ஆங்கிலம் அல்லது தமிழில் தட்டச்சு செய்க...",
+    "send": "அனுப்பு",
+    "title": "VolunteerSync AI",
+    "subtitle": "தமிழ் & ஆங்கிலம் ஆதரிக்கப்படுகிறது",
+    "greeting": "வணக்கம்! நான் உங்கள் AI உதவியாளர். உங்கள் பணிகள், நிகழ்வுகள் பற்றி கேளுங்கள்!"
+  },
+  "common": {
+    "loading": "ஏற்றுகிறது...",
+    "save": "மாற்றங்களை சேமி",
+    "cancel": "ரத்துசெய்",
+    "back": "பின்னே",
+    "next": "தொடர்",
+    "submit": "சமர்ப்பி",
+    "search": "தேடு...",
+    "filter": "வடிகட்டு",
+    "export": "ஏற்றுமதி",
+    "view_all": "அனைத்தும் பார்",
+    "no_data": "தரவு இல்லை"
+  }
+}

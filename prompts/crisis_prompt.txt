@@ -1,0 +1,18 @@
+CRISIS MODE: Emergency volunteer reallocation needed. Return ONLY valid JSON.
+
+Task needing coverage:
+{{TASK_JSON}}
+
+No-shows: {{NO_SHOW_COUNT}}
+
+Available substitutes (already at the event):
+{{AVAILABLE_VOLUNTEERS_JSON}}
+
+Return top 5 substitutes ranked by suitability:
+[{
+  "volunteerId": "string",
+  "score": number (0-100),
+  "reason": "1-2 sentences why they are a good substitute",
+  "currentTask": "their current task name"
+}]
+ONLY return the JSON array.

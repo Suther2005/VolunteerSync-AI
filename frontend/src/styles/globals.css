@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0f1e;
+  --bg2: #0f1628;
+  --bg3: #141d35;
+  --card: #161f38;
+  --card2: #1a2540;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #e8edf8;
+  --text2: #8b97b8;
+  --text3: #5a6785;
+  --accent: #4f8ef7;
+  --accent2: #7c6af7;
+  --green: #22d3a5;
+  --amber: #f5a623;
+  --red: #f75252;
+  --grad1: linear-gradient(135deg, #4f8ef7, #7c6af7);
+  --grad2: linear-gradient(135deg, #22d3a5, #4f8ef7);
+  --grad3: linear-gradient(135deg, #f5a623, #f75252);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes slideIn { from { opacity:0; transform:translateX(-20px); } to { opacity:1; transform:translateX(0); } }
+@keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+@keyframes spin { to { transform:rotate(360deg); } }
+@keyframes shimmer { 0% { background-position:-200% 0; } 100% { background-position:200% 0; } }
+@keyframes countUp { from { opacity:0; transform:scale(0.8); } to { opacity:1; transform:scale(1); } }
+@keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+.animate-fadeIn { animation: fadeIn 0.35s ease both; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-spin { animation: spin 1s linear infinite; }
+.animate-countUp { animation: countUp 0.5s ease both; }
+.grad-text { background:var(--grad1); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.skeleton { background:linear-gradient(90deg, var(--bg3) 25%, var(--card2) 50%, var(--bg3) 75%); background-size:200% 100%; animation:shimmer 1.5s infinite; border-radius:8px; }
+.font-head { font-family:'Syne', sans-serif; }
+input,select,textarea { background:var(--bg3); border:1px solid var(--border2); border-radius:var(--radius-sm); padding:10px 14px; color:var(--text); font-family:'DM Sans',sans-serif; font-size:14px; width:100%; transition:border-color 0.2s; outline:none; }
+input:focus,select:focus,textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(79,142,247,0.1); }
+input::placeholder { color:var(--text3); }
